@@ -1,0 +1,650 @@
+{
+  "version": 1,
+  "last_updated": "2026-12-26",
+  "institutions": [
+    {
+      "id": "slice",
+      "name": "Slice",
+      "senders": [
+        "SLCEIT"
+      ],
+      "templates": [
+        {
+          "id": "slice_cc_debit",
+          "intent": "DEBIT",
+          "pattern": "Your slice credit card transaction of Rs.<amount> on <merchant> is successful",
+          "confidence": "HIGH",
+          "example": "Your slice credit card transaction of Rs.113.00 on BigBasket is successful",
+          "forced_tag": "SLICE CC"
+        },
+        {
+          "id": "slice_savings_upi_send",
+          "intent": "DEBIT",
+          "pattern": "Rs.<amount> sent from a/c xx<tag> on <date> to <merchant> (UPI Ref",
+          "confidence": "HIGH",
+          "example": "Rs.126.00 sent from a/c xx1234 on 05-06-26 to Uber (UPI Ref"
+        },
+        {
+          "id": "slice_savings_receive",
+          "intent": "CREDIT",
+          "pattern": "Rs.<amount> received in slice A/c xx<tag> on <date> from <merchant> via UPI",
+          "confidence": "HIGH",
+          "example": "Rs.139.00 received in slice A/c xx1234 on 05-06-26 from Acme Payroll via UPI"
+        },
+        {
+          "id": "slice_cc_refund",
+          "intent": "CREDIT",
+          "pattern": "Rs.<amount> has been credited to your slice credit card account xx<tag> from <merchant> - slice",
+          "confidence": "HIGH",
+          "example": "Rs.152.00 has been credited to your slice credit card account xx1234 from Sample Refunds - slice",
+          "category": "Refund"
+        },
+        {
+          "id": "slice_autopay_debit",
+          "intent": "DEBIT",
+          "pattern": "Rs.<amount> sent from a/c xx<tag> on <date> to <merchant> (UPI",
+          "confidence": "HIGH",
+          "example": "Rs.165.00 sent from a/c xx1234 on 05-06-26 to BookMyShow (UPI"
+        },
+        {
+          "id": "slice_bank_account_receive",
+          "intent": "CREDIT",
+          "pattern": "Rs.<amount> received in slice bank account xx<tag> on <date> from <merchant> (UPI",
+          "confidence": "HIGH",
+          "example": "Rs.178.00 received in slice bank account xx1234 on 05-06-26 from Acme Payroll (UPI"
+        }
+      ]
+    },
+    {
+      "id": "hdfc_bank",
+      "name": "HDFC Bank",
+      "senders": [
+        "HDFCBK",
+        "HDFCBN"
+      ],
+      "templates": [
+        {
+          "id": "hdfc_cc_spend",
+          "intent": "DEBIT",
+          "pattern": "Spent Rs.<amount> On HDFC Bank Card <tag> At <merchant> On <any>",
+          "confidence": "HIGH",
+          "example": "Spent Rs.191.00 On HDFC Bank Card 1234 At Swiggy On 05-06-26"
+        },
+        {
+          "id": "hdfc_cc_upi_txn",
+          "intent": "DEBIT",
+          "pattern": "Txn Rs.<amount> On HDFC Bank Card <tag> At <merchant> by UPI",
+          "confidence": "HIGH",
+          "example": "Txn Rs.204.00 On HDFC Bank Card 1234 At BigBasket by UPI"
+        },
+        {
+          "id": "hdfc_cc_no_otp",
+          "intent": "DEBIT",
+          "pattern": "Rs.<amount> without OTP/PIN HDFC Bank Card x<tag> At <merchant> On <any>",
+          "confidence": "HIGH",
+          "example": "Rs.217.00 without OTP/PIN HDFC Bank Card x1234 At Uber On 05-06-26"
+        },
+        {
+          "id": "hdfc_upi_send",
+          "intent": "DEBIT",
+          "pattern": "Sent Rs.<amount> From HDFC Bank A/C *<tag> To <merchant> On <date>",
+          "confidence": "HIGH",
+          "example": "Sent Rs.230.00 From HDFC Bank A/C *1234 To Amazon On 05-06-26"
+        },
+        {
+          "id": "hdfc_salary_neft",
+          "intent": "CREDIT",
+          "pattern": "INR <amount> deposited in HDFC Bank A/c XX<tag> on <date> for NEFT <merchant>.Avl bal",
+          "confidence": "HIGH",
+          "example": "INR 243.00 deposited in HDFC Bank A/c XX1234 on 05-06-26 for NEFT Asha Example.Avl bal"
+        },
+        {
+          "id": "hdfc_upi_credit",
+          "intent": "CREDIT",
+          "pattern": "Credit Alert! Rs.<amount> credited to HDFC Bank A/c XX<tag> on <date> from VPA <merchant> (UPI",
+          "confidence": "HIGH",
+          "example": "Credit Alert! Rs.256.00 credited to HDFC Bank A/c XX1234 on 05-06-26 from VPA Acme Payroll (UPI"
+        },
+        {
+          "id": "hdfc_groww_credit",
+          "intent": "CREDIT",
+          "pattern": "Credit Alert! Rs.<amount> credited to HDFC Bank A/c XX<tag> on <date> from VPA <merchant> (UPI ",
+          "confidence": "HIGH",
+          "example": "Credit Alert! Rs.269.00 credited to HDFC Bank A/c XX1234 on 05-06-26 from VPA Sample Refunds (UPI "
+        },
+        {
+          "id": "hdfc_upi_mandate_groww",
+          "intent": "DEBIT",
+          "pattern": "UPI Mandate: Sent Rs.<amount> from HDFC Bank A/c <tag> To <merchant> <date>",
+          "confidence": "HIGH",
+          "example": "UPI Mandate: Sent Rs.282.00 from HDFC Bank A/c 1234 To Swiggy 05-06-26",
+          "category": "Investment"
+        },
+        {
+          "id": "hdfc_fd_booked",
+          "intent": "DEBIT",
+          "pattern": "INR <amount> debited from HDFC Bank XX<tag> on <date>. Info: <merchant> - X",
+          "confidence": "HIGH",
+          "example": "INR 295.00 debited from HDFC Bank XX1234 on 05-06-26. Info: BigBasket - X",
+          "category": "FD"
+        },
+        {
+          "id": "hdfc_autopay_success",
+          "intent": "DEBIT",
+          "pattern": "AutoPay (E-mandate) Success! For <merchant> Txn Amt:INR<amount> Dt:<any> Via:HDFC Bank CC <tag>",
+          "confidence": "HIGH",
+          "example": "AutoPay (E-mandate) Success! For Uber Txn Amt:INR308.00 Dt:05-06-26 Via:HDFC Bank CC 1234"
+        },
+        {
+          "id": "hdfc_cc_reversed",
+          "intent": "CREDIT",
+          "pattern": "Transaction Reversed!On HDFC Bank CREDIT Card xx<tag> Amt: Rs.<amount> By <merchant> On <any>",
+          "confidence": "HIGH",
+          "example": "Transaction Reversed!On HDFC Bank CREDIT Card xx1234 Amt: Rs.321.00 By Asha Example On 05-06-26",
+          "category": "Refund"
+        },
+        {
+          "id": "hdfc_received_imps_groww",
+          "intent": "CREDIT",
+          "pattern": "Received! INR <amount> in HDFC Bank A/c xx<tag> On <date> For <merchant>- <any>",
+          "confidence": "HIGH",
+          "example": "Received! INR 334.00 in HDFC Bank A/c xx1234 On 05-06-26 For Acme Payroll- 05-06-26"
+        }
+      ]
+    },
+    {
+      "id": "idfc_first",
+      "name": "IDFC FIRST Bank",
+      "senders": [
+        "IDFCFB"
+      ],
+      "templates": [
+        {
+          "id": "idfc_debit_card_spend",
+          "intent": "DEBIT",
+          "pattern": "Spent Rs.<amount> from A/C XX<tag> at <merchant> on",
+          "confidence": "HIGH",
+          "example": "Spent Rs.347.00 from A/C XX1234 at BookMyShow on"
+        },
+        {
+          "id": "idfc_cc_spend",
+          "intent": "DEBIT",
+          "pattern": "Transaction Successful! INR <amount> spent on your IDFC FIRST Bank Credit Card ending XX<tag> at <merchant> on <date>",
+          "confidence": "HIGH",
+          "example": "Transaction Successful! INR 360.00 spent on your IDFC FIRST Bank Credit Card ending XX1234 at Corner Cafe on 05-06-26"
+        },
+        {
+          "id": "idfc_ac_debit",
+          "intent": "DEBIT",
+          "pattern": "Your A/C XXXXX<tag> is debited by INR <amount> on",
+          "confidence": "HIGH",
+          "example": "Your A/C XXXXX1234 is debited by INR 373.00 on"
+        },
+        {
+          "id": "idfc_ac_debit_v2",
+          "intent": "DEBIT",
+          "pattern": "Your A/c XX<tag> debited by Rs.<amount> on <any>; <merchant> credited",
+          "confidence": "HIGH",
+          "example": "Your A/c XX1234 debited by Rs.386.00 on 05-06-26; BigBasket credited"
+        },
+        {
+          "id": "idfc_ac_credit",
+          "intent": "CREDIT",
+          "pattern": "Your A/C XXXXX<tag> is credited with INR <amount> on <any>",
+          "confidence": "HIGH",
+          "example": "Your A/C XXXXX1234 is credited with INR 399.00 on 05-06-26"
+        },
+        {
+          "id": "idfc_ac_credit_neft",
+          "intent": "CREDIT",
+          "pattern": "Your A/c XXXXXXX<tag> has been credited with Rs. <amount> on <date>. Info: <merchant> <any>",
+          "confidence": "HIGH",
+          "example": "Your A/c XXXXXXX1234 has been credited with Rs. 412.00 on 05-06-26. Info: Acme Payroll 05-06-26"
+        },
+        {
+          "id": "idfc_fd_created",
+          "intent": "DEBIT",
+          "pattern": "Your <merchant> a/c has been created. Your a/c XXXXX<tag> is debited by INR <amount>",
+          "confidence": "HIGH",
+          "example": "Your Airtel a/c has been created. Your a/c XXXXX1234 is debited by INR 425.00",
+          "category": "FD"
+        },
+        {
+          "id": "idfc_district_dining_debit",
+          "intent": "DEBIT",
+          "pattern": "you have spent Rs.<amount> on your IDFC FIRST Bank Debit Card at <merchant> on",
+          "confidence": "HIGH",
+          "example": "you have spent Rs.438.00 on your IDFC FIRST Bank Debit Card at BookMyShow on",
+          "forced_tag": "IDFC DEBIT"
+        },
+        {
+          "id": "idfc_good_news_credit",
+          "intent": "CREDIT",
+          "pattern": "Good news! <merchant> has sent you Rs.<amount>. Your money is now in bank account linked to",
+          "confidence": "MEDIUM",
+          "example": "Good news! Acme Payroll has sent you Rs.451.00. Your money is now in bank account linked to",
+          "forced_tag": "IDFC"
+        },
+        {
+          "id": "idfc_monthly_interest",
+          "intent": "CREDIT",
+          "pattern": "Monthly <merchant> of Rs.<amount> earned on your Savings A/c xx<tag> has",
+          "confidence": "HIGH",
+          "example": "Monthly Sample Refunds of Rs.464.00 earned on your Savings A/c xx1234 has"
+        }
+      ]
+    },
+    {
+      "id": "indusind",
+      "name": "IndusInd Bank",
+      "senders": [
+        "INDUSB"
+      ],
+      "templates": [
+        {
+          "id": "indusind_ac_debit_upi",
+          "intent": "DEBIT",
+          "pattern": "A/C *XX<tag> debited by Rs <amount> towards <merchant>. RRN",
+          "confidence": "HIGH",
+          "example": "A/C *XX1234 debited by Rs 477.00 towards BigBasket. RRN"
+        },
+        {
+          "id": "indusind_ac_credit_upi",
+          "intent": "CREDIT",
+          "pattern": "A/C *XX<tag> credited by Rs <amount> from <merchant>. RRN",
+          "confidence": "HIGH",
+          "example": "A/C *XX1234 credited by Rs 490.00 from Acme Payroll. RRN"
+        },
+        {
+          "id": "indusind_cc_spend_inr",
+          "intent": "DEBIT",
+          "pattern": "INR <amount> spent on IndusInd Card XX<tag> on <any> at <merchant>. Avl Lmt",
+          "confidence": "HIGH",
+          "example": "INR 503.00 spent on IndusInd Card XX1234 on 05-06-26 at Amazon. Avl Lmt"
+        },
+        {
+          "id": "indusind_cc_spend_usd",
+          "intent": "DEBIT",
+          "pattern": "<currency> <amount> spent on IndusInd Card XX<tag> on <any> at <merchant>. Avl Lmt",
+          "confidence": "HIGH",
+          "currency_type": "FOREIGN",
+          "example": "USD 516.00 spent on IndusInd Card XX1234 on 05-06-26 at Airtel. Avl Lmt"
+        },
+        {
+          "id": "indusind_debit_card_purchase",
+          "intent": "DEBIT",
+          "pattern": "INR <amount> debited from your A/C <tag> towards Debit Card",
+          "confidence": "HIGH",
+          "example": "INR 529.00 debited from your A/C 1234 towards Debit Card",
+          "forced_tag": "INDUSIND"
+        },
+        {
+          "id": "indusind_autopay_debit",
+          "intent": "DEBIT",
+          "pattern": "A/c *XX<tag> debited by Rs. <amount> towards <merchant> UPI AutoPay",
+          "confidence": "HIGH",
+          "example": "A/c *XX1234 debited by Rs. 542.00 towards Corner Cafe UPI AutoPay"
+        },
+        {
+          "id": "indusind_autopay_processed",
+          "intent": "DEBIT",
+          "pattern": "AutoPay of <currency><amount> for <merchant> has been processed on your IndusInd Bank Credit Card <tag>",
+          "confidence": "HIGH",
+          "example": "AutoPay of USD555.00 for Swiggy has been processed on your IndusInd Bank Credit Card 1234"
+        },
+        {
+          "id": "indusind_cc_txn_reversed",
+          "intent": "CREDIT",
+          "pattern": "txn on IndusInd Bank Credit Card <tag> for <currency> <amount> AT <merchant> has been reversed/credited",
+          "confidence": "HIGH",
+          "example": "txn on IndusInd Bank Credit Card 1234 for USD 568.00 AT Acme Payroll has been reversed/credited",
+          "category": "Refund"
+        },
+        {
+          "id": "indusind_ipo_debit",
+          "intent": "DEBIT",
+          "pattern": "IndusInd A/C Debited; INR <amount> Ref-<merchant>/<any>",
+          "confidence": "HIGH",
+          "example": "IndusInd A/C Debited; INR 581.00 Ref-Uber/05-06-26",
+          "category": "Investment"
+        },
+        {
+          "id": "indusind_ac_credited_flipkart",
+          "intent": "CREDIT",
+          "pattern": "Your account XXXXXXX<tag> is credited by Rs.<amount> on <date> received from XXXXXXX<tag>/<merchant>",
+          "confidence": "HIGH",
+          "example": "Your account XXXXXXX1234 is credited by Rs.594.00 on 05-06-26 received from XXXXXXX1234/Asha Example"
+        }
+      ]
+    },
+    {
+      "id": "sbi_card",
+      "name": "SBI Card",
+      "senders": [
+        "SBICRD",
+        "MYSBIC"
+      ],
+      "templates": [
+        {
+          "id": "sbi_cc_spend_inr",
+          "intent": "DEBIT",
+          "pattern": "Rs.<amount> spent on your SBI Credit Card ending <tag> at <merchant> on",
+          "confidence": "HIGH",
+          "example": "Rs.607.00 spent on your SBI Credit Card ending 1234 at Airtel on"
+        },
+        {
+          "id": "sbi_cc_spend_usd",
+          "intent": "DEBIT",
+          "pattern": "<currency><amount> spent on your SBI Credit Card ending <tag> at <merchant> on",
+          "confidence": "HIGH",
+          "example": "USD620.00 spent on your SBI Credit Card ending 1234 at BookMyShow on",
+          "currency_type": "FOREIGN"
+        },
+        {
+          "id": "sbi_emandate_debit",
+          "intent": "DEBIT",
+          "pattern": "Transaction of Rs.<amount> at <merchant> against E-mandate <any> debited to your SBI Credit Card ending <tag>",
+          "confidence": "HIGH",
+          "example": "Transaction of Rs.633.00 at Corner Cafe against E-mandate 05-06-26 debited to your SBI Credit Card ending 1234"
+        },
+        {
+          "id": "sbi_cc_payment_bbps",
+          "intent": "IGNORE",
+          "pattern": "We have received payment of Rs.<amount> via BBPS <any> credited to your SBI Credit Card",
+          "confidence": "HIGH",
+          "example": "We have received payment of Rs.646.00 via BBPS 05-06-26 credited to your SBI Credit Card",
+          "category": "CC Bill Payment"
+        },
+        {
+          "id": "sbi_cc_reversal",
+          "intent": "CREDIT",
+          "pattern": "Rs. <amount> has been credited to your SBI Credit Card xx<tag> towards reversal/cashback from <merchant>",
+          "confidence": "HIGH",
+          "example": "Rs. 659.00 has been credited to your SBI Credit Card xx1234 towards reversal/cashback from Sample Refunds",
+          "category": "Refund"
+        },
+        {
+          "id": "sbi_cashback",
+          "intent": "CREDIT",
+          "pattern": "Rs. <amount> has been credited to your <merchant> SBI Card",
+          "confidence": "HIGH",
+          "example": "Rs. 672.00 has been credited to your Asha Example SBI Card",
+          "category": "Refund"
+        }
+      ]
+    },
+    {
+      "id": "hsbc",
+      "name": "HSBC",
+      "senders": [
+        "HSBCIN",
+        "HSBCIM"
+      ],
+      "templates": [
+        {
+          "id": "hsbc_cc_spend",
+          "intent": "DEBIT",
+          "pattern": "HSBC creditcard xxxxx<tag> used at <merchant> for INR <amount> on",
+          "confidence": "HIGH",
+          "example": "HSBC creditcard xxxxx1234 used at Amazon for INR 685.00 on"
+        },
+        {
+          "id": "hsbc_cc_spend_usd",
+          "intent": "DEBIT",
+          "pattern": "HSBC creditcard xxxxx<tag> used at <merchant> for <currency> <amount> on",
+          "confidence": "HIGH",
+          "currency_type": "FOREIGN",
+          "example": "HSBC creditcard xxxxx1234 used at Airtel for USD 698.00 on"
+        },
+        {
+          "id": "hsbc_cc_payment",
+          "intent": "IGNORE",
+          "pattern": "we have received a payment of INR <amount> for credit card ending <tag>",
+          "confidence": "HIGH",
+          "example": "we have received a payment of INR 711.00 for credit card ending 1234",
+          "category": "CC Bill Payment"
+        }
+      ]
+    },
+    {
+      "id": "icici",
+      "name": "ICICI Bank",
+      "senders": [
+        "ICICIT"
+      ],
+      "templates": [
+        {
+          "id": "icici_cc_spend_large",
+          "intent": "DEBIT",
+          "pattern": "Rs <amount> spent on ICICI Bank Card XX<tag> on <any> at <merchant>. Avl Lmt",
+          "confidence": "HIGH",
+          "example": "Rs 724.00 spent on ICICI Bank Card XX1234 on 05-06-26 at Corner Cafe. Avl Lmt"
+        },
+        {
+          "id": "icici_cc_spend_small",
+          "intent": "DEBIT",
+          "pattern": "INR <amount> spent using ICICI Bank Card XX<tag> on <any> on <merchant>. <any>",
+          "confidence": "HIGH",
+          "example": "INR 737.00 spent using ICICI Bank Card XX1234 on 05-06-26 on Swiggy. 05-06-26"
+        },
+        {
+          "id": "icici_usd_spend",
+          "intent": "DEBIT",
+          "pattern": "<currency> <amount> spent using ICICI Bank Card XX<tag> on <any> on <merchant>. Avl",
+          "confidence": "HIGH",
+          "currency_type": "FOREIGN",
+          "example": "USD 750.00 spent using ICICI Bank Card XX1234 on 05-06-26 on BigBasket. Avl"
+        },
+        {
+          "id": "icici_ac_debit",
+          "intent": "DEBIT",
+          "pattern": "ICICI Bank Acct XX<tag> debited for Rs <amount> on <date>; <merchant> credited",
+          "confidence": "HIGH",
+          "example": "ICICI Bank Acct XX1234 debited for Rs 763.00 on 05-06-26; Uber credited"
+        },
+        {
+          "id": "icici_ac_credit",
+          "intent": "CREDIT",
+          "pattern": "ICICI Bank Account XX<tag> credited:Rs. <amount> on <date> Info <merchant>",
+          "confidence": "HIGH",
+          "example": "ICICI Bank Account XX1234 credited:Rs. 776.00 on 05-06-26 Info Sample Refunds"
+        },
+        {
+          "id": "icici_ac_credit_from",
+          "intent": "CREDIT",
+          "pattern": "Acct XX<tag> is credited with Rs <amount> on <date> from <merchant>",
+          "confidence": "HIGH",
+          "example": "Acct XX1234 is credited with Rs 789.00 on 05-06-26 from Asha Example"
+        },
+        {
+          "id": "icici_cc_payment_bbps",
+          "intent": "IGNORE",
+          "pattern": "Payment of Rs <amount> has been received on your ICICI Bank Credit Card XX<tag> through Bharat Bill Payment System",
+          "confidence": "HIGH",
+          "example": "Payment of Rs 802.00 has been received on your ICICI Bank Credit Card XX1234 through Bharat Bill Payment System",
+          "category": "CC Bill Payment"
+        }
+      ]
+    },
+    {
+      "id": "axis_bank",
+      "name": "Axis Bank",
+      "senders": [
+        "AXISBK"
+      ],
+      "templates": [
+        {
+          "id": "axis_cc_spend",
+          "intent": "DEBIT",
+          "pattern": "Spent INR <amount> Axis Bank Card no. XX<tag> <any> IST <merchant> Avl <any>",
+          "confidence": "HIGH",
+          "example": "Spent INR 815.00 Axis Bank Card no. XX1234 05-06-26 IST Corner Cafe Avl 05-06-26"
+        },
+        {
+          "id": "axis_cc_payment",
+          "intent": "IGNORE",
+          "pattern": "Payment of INR <amount> has been received towards your Axis Bank Credit Card XX<tag>",
+          "confidence": "HIGH",
+          "example": "Payment of INR 828.00 has been received towards your Axis Bank Credit Card XX1234",
+          "category": "CC Bill Payment"
+        }
+      ]
+    },
+    {
+      "id": "au_bank",
+      "name": "AU Small Finance Bank",
+      "senders": [
+        "AUBANK"
+      ],
+      "templates": [
+        {
+          "id": "au_cc_spend_inr",
+          "intent": "DEBIT",
+          "pattern": "INR <amount> spent at <merchant> on AU Bank Credit Card x<tag> <any>",
+          "confidence": "HIGH",
+          "example": "INR 841.00 spent at BigBasket on AU Bank Credit Card x1234 05-06-26"
+        },
+        {
+          "id": "au_cc_spend_usd",
+          "intent": "DEBIT",
+          "pattern": "<currency> <amount> spent at <merchant> on AU Bank Credit Card x<tag> <any>",
+          "confidence": "HIGH",
+          "example": "USD 854.00 spent at Uber on AU Bank Credit Card x1234 05-06-26",
+          "currency_type": "FOREIGN"
+        },
+        {
+          "id": "au_cc_payment",
+          "intent": "IGNORE",
+          "pattern": "Payment of INR <amount> was credited to your Card xx<tag>",
+          "confidence": "HIGH",
+          "example": "Payment of INR 867.00 was credited to your Card xx1234",
+          "category": "CC Bill Payment"
+        }
+      ]
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter / CSB Bank",
+      "senders": [
+        "JTEDGE",
+        "ONJPTR"
+      ],
+      "templates": [
+        {
+          "id": "jupiter_cc_spend",
+          "intent": "DEBIT",
+          "pattern": "₹<amount> paid from your Edge CSB Bank RuPay Credit Card to <merchant> on",
+          "confidence": "HIGH",
+          "example": "₹880.00 paid from your Edge CSB Bank RuPay Credit Card to Airtel on"
+        }
+      ]
+    },
+    {
+      "id": "kotak",
+      "name": "Kotak Bank",
+      "senders": [
+        "KOTAKB"
+      ],
+      "templates": [
+        {
+          "id": "kotak_upi_send",
+          "intent": "DEBIT",
+          "pattern": "Sent Rs.<amount> from Kotak Bank AC X<tag> to <merchant> on",
+          "confidence": "HIGH",
+          "example": "Sent Rs.893.00 from Kotak Bank AC X1234 to BookMyShow on"
+        }
+      ]
+    },
+    {
+      "id": "central_bank",
+      "name": "Central Bank of India",
+      "senders": [
+        "CENTBK"
+      ],
+      "templates": [
+        {
+          "id": "cboi_debit",
+          "intent": "DEBIT",
+          "pattern": "A/c <any> debited by Rs. <amount> Total",
+          "confidence": "HIGH",
+          "example": "A/c 05-06-26 debited by Rs. 906.00 Total"
+        },
+        {
+          "id": "cboi_card_debit",
+          "intent": "DEBIT",
+          "pattern": "Card ending x<tag> used for <merchant> on <any> for txn Rs <amount>",
+          "confidence": "HIGH",
+          "example": "Card ending x1234 used for Swiggy on 05-06-26 for txn Rs 919.00"
+        }
+      ]
+    },
+    {
+      "id": "federal_bank",
+      "name": "Federal Bank",
+      "senders": [
+        "FEDBNK"
+      ],
+      "templates": [
+        {
+          "id": "federal_upi_send",
+          "intent": "DEBIT",
+          "pattern": "Rs <amount> sent via UPI on <any> to <merchant>.Ref",
+          "confidence": "HIGH",
+          "example": "Rs 932.00 sent via UPI on 05-06-26 to BigBasket.Ref"
+        }
+      ]
+    },
+    {
+      "id": "hdfc_mf",
+      "name": "HDFC Mutual Fund",
+      "senders": [
+        "HDFCMF"
+      ],
+      "templates": [
+        {
+          "id": "hdfcmf_sip_purchase",
+          "intent": "IGNORE",
+          "pattern": "Your SIP Purchase in Folio <any> for Rs. <amount> has been processed",
+          "confidence": "HIGH",
+          "example": "Your SIP Purchase in Folio 05-06-26 for Rs. 945.00 has been processed",
+          "category": "Investment"
+        }
+      ]
+    },
+    {
+      "id": "income_tax",
+      "name": "Income Tax",
+      "senders": [
+        "ITDCPC",
+        "SBIBNK"
+      ],
+      "templates": [
+        {
+          "id": "it_refund_credited",
+          "intent": "CREDIT",
+          "pattern": ", An <merchant> amount of Rs <amount> for <any> has been credited to your account",
+          "confidence": "HIGH",
+          "example": ", An Acme Payroll amount of Rs 958.00 for 05-06-26 has been credited to your account",
+          "category": "Refund"
+        }
+      ]
+    },
+    {
+      "id": "amazon_pay",
+      "name": "Amazon Pay",
+      "senders": [
+        "JUSPAY",
+        "QCAMZN"
+      ],
+      "templates": [
+        {
+          "id": "apay_balance_payment",
+          "intent": "IGNORE",
+          "pattern": "Payment of Rs <amount> using <merchant> Balance <any>",
+          "confidence": "HIGH",
+          "example": "Payment of Rs 971.00 using Sample Biller Balance 05-06-26"
+        }
+      ]
+    }
+  ]
+}
