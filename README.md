@@ -94,6 +94,10 @@ The APK lands in `build/app/outputs/flutter-apk/app-release.apk`. To sign it wit
 - `assets/templates.json`: the bundled templates, with invented examples
 - `android/app/src/main/kotlin/`: SMS import and receiver
 
+## License
+
+The code is under the [MIT License](LICENSE). It does not cover the IBM Plex Mono and Space Grotesk fonts, which are under the SIL Open Font License.
+
 ## Disclaimer
 
 Track is not connected to any bank or company named here.
