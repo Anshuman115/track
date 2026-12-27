@@ -94,15 +94,6 @@ The APK lands in `build/app/outputs/flutter-apk/app-release.apk`. To sign it wit
 - `assets/templates.json`: the bundled templates, with invented examples
 - `android/app/src/main/kotlin/`: SMS import and receiver
 
-## Known limits
+## Disclaimer
 
-- Android only.
-- Banks change their wording. A new wording needs a new template.
-- Amounts are saved in whole rupees. Messages in another currency are not added.
-- Two different payments with exactly the same SMS text count as one.
-- A warning you dismiss in the correction queue can come back after other changes to the ledger.
-- Tested with invented messages on an Android 17 emulator, not with every bank's real messages.
-
-## License
-
-Not chosen yet. Track is not connected to any bank or company named here.
+Track is not connected to any bank or company named here.
